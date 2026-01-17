@@ -1,7 +1,5 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
-from rest_framework import serializers
-from django.contrib.auth.models import User
 from .models import *
 # from .models import Post
 
@@ -42,3 +40,41 @@ class ProductSerializer(serializers.ModelSerializer):
             "timestamp",
         )
         read_only_fields = ("id", "timestamp")
+
+
+class OrderItemSerializer(serializers.ModelSerializer):
+    product_id = serializers.IntegerField(write_only=True)
+    product_name = serializers.CharField(
+        source="product.name", read_only=True
+    )
+
+    class Meta:
+        model = OrderItem
+        fields = (
+            "product_id",
+            "product_name",
+            "quantity",
+            "price",
+            "subtotal",
+        )
+        read_only_fields = ("price", "subtotal")
+
+class OrderSerializer(serializers.ModelSerializer):
+    items = OrderItemSerializer(many=True)
+
+    class Meta:
+        model = Order
+        fields = (
+            "id",
+            "status",
+            "total_amount",
+            "items",
+            "timestamp",
+        )
+        read_only_fields = (
+            "id",
+            "status",
+            "total_amount",
+            "timestamp",
+        )
+

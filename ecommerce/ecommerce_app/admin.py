@@ -6,6 +6,7 @@ from .models import Product, Order, OrderItem, Payment
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     list_display = (
+        "id",
         "name",
         "sku",
         "price",

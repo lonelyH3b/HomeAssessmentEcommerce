@@ -76,6 +76,8 @@ WSGI_APPLICATION = 'ecommerce.wsgi.application'
 
 API_KEY = os.getenv('API_KEY')
 
+APPEND_SLASH=False 
+
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
