@@ -41,6 +41,7 @@ class ProductListCreateAPIView(APIView):
         serializer = ProductSerializer(products, many=True)
         return Response(serializer.data)
 
+
     def post(self, request):
         serializer = ProductSerializer(data=request.data)
         if serializer.is_valid():
@@ -55,6 +56,7 @@ class ProductListCreateAPIView(APIView):
         )
         
 
+# Specific product detail.
 class ProductDetailAPIView(APIView):
     permission_classes = [IsAdminOrReadOnly]
 
